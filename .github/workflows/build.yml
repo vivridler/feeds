@@ -1,0 +1,30 @@
+name: Build feeds
+
+on:
+  schedule:
+    - cron: "17 20 * * *"   # daily, ~7:17am Melbourne (AEDT); 6:17am in winter
+  workflow_dispatch:         # "Run workflow" button in the Actions tab
+  push:
+    paths: [sites.yaml, scrape.py]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python scrape.py
+      - name: Commit updated feeds
+        if: always()
+        run: |
+          git config user.name "feed-bot"
+          git config user.email "feed-bot@users.noreply.github.com"
+          git add docs
+          git diff --cached --quiet || (git commit -m "Update feeds" && git push)

@@ -1,0 +1,24 @@
+# Each entry becomes docs/<slug>.xml, served at
+#   https://<github-user>.github.io/feeds/<slug>.xml
+#
+# To add a site, copy a block and change it. Required:
+#   slug         short file name for the feed
+#   title        feed name shown in your reader
+#   url          the listing page to check
+#   link_pattern regex that matches the links to individual posts
+#                (anything else on the page is ignored)
+#
+# Optional:
+#   description  feed description
+#   item         CSS selector for one entry's container, if auto-detect misfires
+#   title_sel / date_sel / desc_sel / image_sel   CSS selectors inside `item`
+#   date_format  strptime format if dates don't parse automatically
+#   max_items    how many entries to keep (default 50; older ones are kept
+#                from previous runs even after they drop off the page)
+
+sites:
+  - slug: rrr-album-of-the-week
+    title: RRR Album of the Week
+    description: Triple R 102.7FM Melbourne – Album of the Week
+    url: https://www.rrr.org.au/explore/album-of-the-week
+    link_pattern: '^(https://www\.rrr\.org\.au)?/explore/album-of-the-week/[^/?#]+$'
