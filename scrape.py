@@ -33,7 +33,10 @@ DATE_PATTERNS = [
 
 
 def text(el):
-    return " ".join(el.get_text(" ", strip=True).split()) if el else ""
+    if not el:
+        return ""
+    t = " ".join(el.get_text(" ", strip=True).replace("\xa0", " ").split())
+    return re.sub(r"\s+([.,;:!?])", r"\1", t)
 
 
 def parse_date(s, fmt=None):
@@ -106,7 +109,7 @@ def find_desc(container, title, cfg):
 def scrape(cfg):
     resp = requests.get(cfg["url"], headers={"User-Agent": UA}, timeout=30)
     resp.raise_for_status()
-    soup = BeautifulSoup(resp.text, "html.parser")
+    soup = BeautifulSoup(resp.content, "html.parser")  # bytes: let bs4 detect the charset
     base = resp.url
     pat = re.compile(cfg["link_pattern"])
 
